@@ -1,0 +1,665 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>International Local Quick Transfers | Institutional Ledger Hub</title>
+    <style>
+        :root {
+            --brand-primary: #0f172a;
+            --brand-accent: #00d26a;
+            --brand-accent-hover: #00b359;
+            --brand-blueprint: #2563eb;
+            --bg-light: #f8fafc;
+            --card-surface: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --border-line: #e2e8f0;
+            --radius-lg: 16px;
+            --radius-sm: 8px;
+            --transition: all 0.2s ease;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,00000000 sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-light);
+            color: var(--text-main);
+            line-height: 1.4;
+        }
+
+        /* Institutional Header Navigation */
+        nav {
+            background: var(--brand-primary);
+            padding: 1.2rem 1rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            color: white;
+            box-shadow: 0 4px 12px rgba(15, 23, 42, 0.08);
+        }
+
+        .logo {
+            font-weight: 800;
+            font-size: 1.15rem;
+            letter-spacing: -0.3px;
+            cursor: pointer;
+            text-transform: uppercase;
+        }
+
+        .logo span {
+            color: var(--brand-accent);
+        }
+
+        .nav-tag {
+            font-size: 0.7rem;
+            background: rgba(255,255,255,0.1);
+            color: #94a3b8;
+            padding: 0.25rem 0.6rem;
+            border-radius: 4px;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+        }
+
+        .container {
+            max-width: 480px; /* Locked viewport geometry for standardized mobile emulation */
+            margin: 0 auto;
+            padding: 1rem;
+        }
+
+        .view-section { display: none; }
+        .view-section.active { display: block; }
+
+        /* Welcome Portal Hero Layout */
+        .welcome-hero {
+            background: linear-gradient(135deg, var(--brand-primary) 0%, #1e293b 100%);
+            color: white;
+            padding: 2rem 1.25rem;
+            border-radius: var(--radius-lg);
+            text-align: center;
+            margin-bottom: 1.5rem;
+        }
+
+        .welcome-hero h1 { font-size: 1.6rem; font-weight: 800; margin-bottom: 0.5rem; line-height: 1.2; }
+        .welcome-hero p { color: #94a3b8; font-size: 0.85rem; }
+
+        .choice-card {
+            background: var(--card-surface);
+            border-radius: var(--radius-lg);
+            padding: 1.5rem;
+            margin-bottom: 1rem;
+            border: 1px solid var(--border-line);
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .choice-card:hover { transform: translateY(-2px); box-shadow: 0 4px 12px rgba(0,0,0,0.04); }
+        .choice-icon { width: 44px; height: 44px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 1.4rem; }
+        .sender-type { background: #f1f5f9; color: var(--brand-primary); }
+        .receiver-type { background: #dcfce7; color: var(--brand-accent-hover); }
+
+        /* Structural Content Containers */
+        .app-card {
+            background: var(--card-surface);
+            border-radius: var(--radius-lg);
+            padding: 1.25rem;
+            border: 1px solid var(--border-line);
+            margin-bottom: 1rem;
+            box-shadow: 0 4px 6px -1px rgba(0,0,0,0.01);
+        }
+
+        .form-group { margin-bottom: 1rem; }
+        label { display: block; font-weight: 700; font-size: 0.75rem; color: var(--text-muted); margin-bottom: 0.3rem; text-transform: uppercase; letter-spacing: 0.3px; }
+        input, select {
+            width: 100%; padding: 0.75rem; border: 1px solid var(--border-line);
+            border-radius: var(--radius-sm); font-size: 0.95rem; background: #f8fafc; outline: none; color: var(--text-main);
+        }
+        input:focus { border-color: var(--brand-blueprint); background: #fff; }
+
+        .btn {
+            display: block; width: 100%; background: var(--brand-primary); color: white; border: none;
+            padding: 0.9rem; border-radius: 50px; font-size: 0.95rem; font-weight: 700; cursor: pointer; text-align: center;
+            transition: var(--transition);
+        }
+        .btn:hover { background: #1e293b; }
+        .btn-accent { background: var(--brand-blueprint); }
+        .btn-accent:hover { background: #1d4ed8; }
+        .btn-flat { background: transparent; color: var(--text-muted); border: 1px solid var(--border-line); margin-top: 0.5rem; }
+
+        /* Balanced Panel Metrics Grid */
+        .user-profile-header {
+            background: var(--card-surface);
+            border-radius: var(--radius-lg);
+            padding: 1.25rem;
+            margin-bottom: 1rem;
+            border: 1px solid var(--border-line);
+            position: relative;
+        }
+
+        .profile-name { font-weight: 800; font-size: 1.05rem; color: var(--brand-primary); text-transform: uppercase; }
+        .profile-sub { font-size: 0.85rem; color: var(--text-muted); margin-bottom: 0.75rem; }
+        .manage-link { position: absolute; top: 1.25rem; right: 1.25rem; font-size: 0.8rem; color: var(--brand-blueprint); font-weight: 600; text-decoration: none; }
+
+        .balance-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            border-top: 1px solid #f1f5f9;
+            padding-top: 0.75rem;
+        }
+
+        .bal-box h3 { font-size: 1.1rem; font-weight: 800; color: var(--brand-primary); }
+        .bal-box p { font-size: 0.75rem; color: var(--text-muted); font-weight: 500; }
+
+        .ilqt-money-strip {
+            background: linear-gradient(135deg, var(--brand-primary) 0%, #1e293b 100%);
+            color: white;
+            border-radius: var(--radius-lg);
+            padding: 1.25rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+            box-shadow: 0 4px 15px rgba(15, 23, 42, 0.1);
+        }
+
+        .wallet-title { font-size: 0.8rem; font-weight: 700; color: var(--brand-accent); text-transform: uppercase; letter-spacing: 0.5px; }
+        .wallet-val { font-weight: 800; font-size: 1.2rem; margin-top: 0.2rem; font-family: monospace; }
+
+        /* Dynamic Grid Layout Block Mapping */
+        .actions-section-title { font-size: 0.9rem; font-weight: 700; margin-bottom: 0.75rem; color: var(--brand-primary); text-transform: uppercase; letter-spacing: 0.3px; }
+        
+        .quick-actions-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 1rem 0.4rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .action-icon-tile {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            cursor: pointer;
+        }
+
+        .icon-circle {
+            width: 46px;
+            height: 46px;
+            border-radius: 50%;
+            background: #ffffff;
+            border: 1px solid var(--border-line);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.25rem;
+            margin-bottom: 0.4rem;
+            transition: var(--transition);
+            box-shadow: 0 2px 4px rgba(0,0,0,0.02);
+        }
+
+        .action-icon-tile:hover .icon-circle { background: #f1f5f9; border-color: #cbd5e1; }
+        .icon-label { font-size: 0.72rem; font-weight: 600; color: #475569; line-height: 1.2; }
+
+        .helpline-card {
+            background: #fff7ed;
+            border: 1px dashed #f97316;
+            border-radius: var(--radius-lg);
+            padding: 1.25rem;
+            text-align: center;
+            margin-top: 1rem;
+        }
+
+        .progress-header { display: flex; justify-content: space-between; margin-bottom: 1rem; padding: 0 0.25rem; }
+        .step-dot { font-size: 0.75rem; font-weight: 700; color: var(--text-muted); }
+        .step-dot.active { color: var(--brand-blueprint); font-weight: 800; }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <div class="logo" onclick="showHomeHub()">IL<span>QT</span> Hub</div>
+        <div class="nav-tag">Secure Clearing Engine</div>
+    </nav>
+
+    <div class="container">
+
+        <div id="screen-landing" class="view-section active">
+            <div class="welcome-hero">
+                <h1>International Local Quick Transfers</h1>
+                <p>Enterprise cross-border financial routing gateway. Senders establish verified asset channels under UK licensing framework; recipients clear balances directly to regional accounts.</p>
+            </div>
+
+            <div class="choice-card" onclick="openSenderLicenseGate()">
+                <div class="choice-icon sender-type">⚙️</div>
+                <div>
+                    <h3 style="font-size: 1rem; color: var(--brand-primary);">Send Money</h3>
+                    <p style="font-size: 0.8rem; color: var(--text-muted);">Initiate international remittance from United Kingdom node.</p>
+                </div>
+            </div>
+
+            <div class="choice-card" onclick="startReceiverFlow()">
+                <div class="choice-icon receiver-type">📥</div>
+                <div>
+                    <h3 style="font-size: 1rem; color: var(--brand-primary);">Receive Money</h3>
+                    <p style="font-size: 0.8rem; color: var(--text-muted);">Access mobile clearing terminal using unique allocation code.</p>
+                </div>
+            </div>
+        </div>
+
+
+        <div id="screen-license-gate" class="view-section">
+            <div class="app-card">
+                <h3 style="margin-bottom: 0.5rem; font-size:1.1rem; color: var(--brand-primary);">Outbound Node Authorization</h3>
+                <p style="font-size:0.85rem; color:var(--text-muted); margin-bottom:1.25rem;">This node requires an authorized validation profile code under financial compliance frameworks to initialize remittance pipelines.</p>
+                
+                <div class="form-group">
+                    <label>UK License Clearance Number</label>
+                    <input type="text" id="in-license-key" placeholder="Enter License ID Code" style="font-weight:bold; letter-spacing:1px;">
+                </div>
+                
+                <button class="btn btn-accent" onclick="validateLicenseGateInput()">Authorize Outbound Node</button>
+                <button class="btn btn-flat" onclick="showHomeHub()">Cancel</button>
+            </div>
+        </div>
+
+
+        <div id="screen-sender-wizard" class="view-section">
+            <div class="app-card">
+                <div class="progress-header">
+                    <span class="step-dot active" id="dot-s1">Valuation</span>
+                    <span class="step-dot" id="dot-s2">Recipient</span>
+                    <span class="step-dot" id="dot-s3">KYC Lock</span>
+                    <span class="step-dot" id="dot-s4">Review</span>
+                    <span class="step-dot" id="dot-s5">Finish</span>
+                </div>
+
+                <div id="step-s-1" class="sender-page-content">
+                    <div class="form-group">
+                        <label>Outbound Transfer Value (GBP)</label>
+                        <input type="number" id="in-send-val" value="100" oninput="runLiveConversionCalculation()">
+                    </div>
+                    <div class="form-group">
+                        <label>Target Settlement Regional Network</label>
+                        <select id="in-target-country" onchange="runLiveConversionCalculation()">
+                            <option value="KES" data-rate="165" data-fee="350">Kenya (Regional Mobile Wallet Pool)</option>
+                            <option value="NGN" data-rate="1900" data-fee="2500">Nigeria (Direct Instant Bank Node)</option>
+                            <option value="GHS" data-rate="19" data-fee="25">Ghana (Local Settlement Wallet)</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Conversion Value to Deliver</label>
+                        <input type="text" id="out-payout-preview" readonly style="font-weight: 800; color: #16a34a; background:#f0fdf4;">
+                    </div>
+                    <div class="form-group" style="margin-top: 1.25rem;">
+                        <label>Your Full Legal Name (Sender)</label>
+                        <input type="text" id="in-sender-fullname" placeholder="John Doe">
+                    </div>
+                    <button class="btn btn-accent" onclick="switchSenderPage(2)">Continue to Destination Setup</button>
+                </div>
+
+                <div id="step-s-2" class="sender-page-content" style="display:none;">
+                    <div class="form-group">
+                        <label>Recipient Legal Full Name</label>
+                        <input type="text" id="in-rec-name" placeholder="International Liquidity Unit">
+                    </div>
+                    <div class="form-group">
+                        <label>Recipient Email Address</label>
+                        <input type="email" id="in-rec-email" placeholder="operations@international-ledger.org">
+                    </div>
+                    <div class="form-group">
+                        <label>Recipient National ID Number</label>
+                        <input type="text" id="in-rec-id" placeholder="e.g. 101927821">
+                    </div>
+                    <div class="form-group">
+                        <label>Recipient Mobile Wallet Number</label>
+                        <input type="tel" id="in-rec-phone" placeholder="e.g. 07101927821">
+                    </div>
+                    <button class="btn btn-accent" onclick="switchSenderPage(3)">Proceed to Compliance Lock</button>
+                    <button class="btn btn-flat" onclick="switchSenderPage(1)">Back</button>
+                </div>
+
+                <div id="step-s-3" class="sender-page-content" style="display:none;">
+                    <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 1rem;">Upload verification copy of your identity layout to finalize cryptographic token emission.</p>
+                    <div style="border: 2px dashed var(--border-line); padding: 2rem; text-align: center; border-radius: var(--radius-sm); background: #f8fafc; cursor: pointer;" onclick="this.innerText='✅ Regulatory Scan Logged'">
+                        📁 Tap here to parse document layout snapshot
+                    </div>
+                    <button class="btn btn-accent" style="margin-top: 1.5rem;" onclick="switchSenderPage(4)">Verify Channel Preview</button>
+                    <button class="btn btn-flat" onclick="switchSenderPage(2)">Back</button>
+                </div>
+
+                <div id="step-s-4" class="sender-page-content" style="display:none;">
+                    <div style="background:#f8fafc; padding:1rem; border-radius:var(--radius-sm); margin-bottom:1rem; font-size:0.9rem;">
+                        <div style="display:flex; justify-content:space-between; margin-bottom:0.4rem;"><span>Sender Profile:</span><b id="lbl-sum-sender"></b></div>
+                        <div style="display:flex; justify-content:space-between; margin-bottom:0.4rem;"><span>Beneficiary Name:</span><b id="lbl-sum-rec"></b></div>
+                        <div style="display:flex; justify-content:space-between; margin-bottom:0.4rem;"><span>National ID On File:</span><b id="lbl-sum-id"></b></div>
+                        <div style="display:flex; justify-content:space-between; margin-top:0.4rem; padding-top:0.4rem; border-top:1px solid #ddd;"><span>Total Channel Balance:</span><b id="lbl-sum-total" style="color:#16a34a;"></b></div>
+                    </div>
+                    <button class="btn btn-accent" onclick="processCorridorGenerationAction()">Lock Escrow & Terminate Ledger Token</button>
+                    <button class="btn btn-flat" onclick="switchSenderPage(3)">Back</button>
+                </div>
+
+                <div id="step-s-5" class="sender-page-content" style="display:none; text-align:center;">
+                    <span style="font-size: 2.5rem;">🔒</span>
+                    <h3 style="margin-bottom:0.5rem; color:#16a34a;">Remittance Corridor Locked</h3>
+                    <p style="font-size:0.85rem; color:var(--text-muted); margin-bottom:1.5rem;">Provide this generated Transaction Reference Key to the regional recipient. They must input this key profile into their regional registration gateway to synchronize dashboards.</p>
+                    <div style="margin: 1.5rem 0;">
+                        <span id="lbl-generated-token" style="background:var(--brand-primary); color:white; font-family:monospace; font-weight:bold; padding:0.5rem 1rem; border-radius:4px; font-size:1.2rem;">ILQT-XXXX</span>
+                    </div>
+                    <button class="btn" onclick="showHomeHub()">Return to Home Hub</button>
+                </div>
+            </div>
+        </div>
+
+
+        <div id="screen-receiver-auth" class="view-section">
+            <div class="app-card">
+                <h3 style="margin-bottom: 0.25rem;">Recipient Inbound Terminal</h3>
+                <p style="font-size:0.85rem; color:var(--text-muted); margin-bottom:1rem;">Input account parameters matching the global outbound corridor registration documentation.</p>
+                
+                <div class="form-group">
+                    <label>Legal First & Last Name</label>
+                    <input type="text" id="in-auth-name" placeholder="International Liquidity Unit">
+                </div>
+                <div class="form-group">
+                    <label>Your National ID Number</label>
+                    <input type="text" id="in-auth-id" placeholder="e.g. 101927821">
+                </div>
+                <div class="form-group" style="background:#eff6ff; border: 1px solid #bfdbfe; padding:1rem; border-radius: var(--radius-sm);">
+                    <label style="color:#1d4ed8;">Transaction Reference Key Code</label>
+                    <input type="text" id="in-auth-code" placeholder="e.g. ILQT-8956" style="text-transform:uppercase; font-weight:bold; border-color:#93c5fd;">
+                </div>
+
+                <button class="btn btn-accent" onclick="executeReceiverDashboardAuthentication()">Synchronize Regional Account</button>
+                <button class="btn btn-flat" onclick="showHomeHub()">Cancel</button>
+            </div>
+        </div>
+
+
+        <div id="screen-receiver-dashboard" class="view-section">
+            <div class="user-profile-header">
+                <div class="profile-name" id="dash-lbl-name">Activate International Transfers</div>
+                <div class="profile-sub" id="dash-lbl-sub">Terminal Account - XDR46E27</div>
+                <a href="#" class="manage-link">Network Status</a>
+                
+                <div class="balance-grid">
+                    <div class="bal-box">
+                        <h3 id="dash-lbl-airtime">0.01</h3>
+                        <p>KES</p>
+                        <p style="font-size:0.65rem; color:#94a3b8; margin-top:2px;">Balance</p>
+                    </div>
+                    <div class="bal-box">
+                        <h3>0</h3>
+                        <p>Mins</p>
+                        <p style="font-size:0.65rem; color:#94a3b8; margin-top:2px;">Balance</p>
+                    </div>
+                    <div class="bal-box">
+                        <h3>0</h3>
+                        <p>KB</p>
+                        <p style="font-size:0.65rem; color:#94a3b8; margin-top:2px;">Balance</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="ilqt-money-strip">
+                <div>
+                    <div class="wallet-title">🌐 International Local Quick Transfers</div>
+                    <div class="wallet-val" id="dash-lbl-wallet">KES XXXXXX</div>
+                </div>
+                <div style="background:rgba(255,255,255,0.15); width:36px; height:36px; border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:1rem; cursor:pointer;" onclick="toggleWalletVisiblity(this)">👁️</div>
+            </div>
+
+            <div class="actions-section-title">Core Actions Dashboard</div>
+            
+            <div class="quick-actions-grid">
+                <div class="action-icon-tile" onclick="alert('Corporate Protocol: Client referrals can be executed following complete verification pipeline.')">
+                    <div class="icon-circle">👤</div>
+                    <div class="icon-label">Refer & Earn</div>
+                </div>
+                <div class="action-icon-tile">
+                    <div class="icon-circle">📶</div>
+                    <div class="icon-label">Network Hub</div>
+                </div>
+                <div class="action-icon-tile">
+                    <div class="icon-circle">📄</div>
+                    <div class="icon-label">Utility Clear</div>
+                </div>
+                <div class="action-icon-tile">
+                    <div class="icon-circle">📦</div>
+                    <div class="icon-label">Data Port</div>
+                </div>
+                <div class="action-icon-tile" onclick="alert('Incoming International Node State: Active and Synchronized.')">
+                    <div class="icon-circle" style="background:#e8f5e9; border-color:#a5d6a7;">📥</div>
+                    <div class="icon-label" style="font-weight:700; color:#2e7d32;">Receive Int'l</div>
+                </div>
+                <div class="action-icon-tile" onclick="alert('Access Restricted: Outbound UK deployment portals must be accessed via primary home screen layout blocks.')">
+                    <div class="icon-circle" style="background:#f1f5f9; border-color:#cbd5e1;">📤</div>
+                    <div class="icon-label">Send Int'l</div>
+                </div>
+                <div class="action-icon-tile" onclick="openWalletLinkageInterface()">
+                    <div class="icon-circle" style="background:#eff6ff; border-color:#93c5fd;">🏧</div>
+                    <div class="icon-label" style="font-weight:700; color:var(--brand-blueprint);">Withdraw Cash</div>
+                </div>
+                <div class="action-icon-tile">
+                    <div class="icon-circle">📱</div>
+                    <div class="icon-label">Telecom Port</div>
+                </div>
+            </div>
+
+            <div class="app-card" style="background:#f8fafc;">
+                <span style="font-size:0.7rem; font-weight:800; text-transform:uppercase; color:var(--text-muted); display:block; margin-bottom:0.25rem;">Corridor Clearing Ticket</span>
+                <p style="font-size:0.8rem; color:var(--text-main);">Cross reference match found: <b id="dash-lbl-ticket" style="font-family:monospace;"></b></p>
+                <div style="display:flex; justify-content:between; font-size:0.8rem; margin-top:0.25rem; color:var(--text-muted);">
+                    <span>Processing Interconnect Fee: &nbsp;</span><b id="dash-lbl-fee" style="color:var(--brand-primary)"></b>
+                </div>
+            </div>
+
+            <button class="btn btn-flat" style="margin-top: 1rem;" onclick="showHomeHub()">Log Out</button>
+        </div>
+
+
+        <div id="screen-wallet-linkage" class="view-section">
+            <div class="app-card">
+                <div style="text-align:center; margin-bottom:1.25rem;">
+                    <span style="font-size:2.5rem;">⛓️</span>
+                    <h3 style="color:var(--brand-primary); margin-top:0.5rem; font-size:1.2rem;">Wallet Infrastructure Alignment</h3>
+                    <p style="font-size:0.85rem; color:var(--text-muted); margin-top:0.25rem;">Link your local domestic mobile wallet directly to the active international corridor ledger to facilitate withdrawal operations.</p>
+                </div>
+
+                <div style="background:#f0fdf4; border:1px solid #bbf7d0; padding:1rem; border-radius:var(--radius-sm); margin-bottom:1.25rem; font-size:0.88rem;">
+                    <div style="display:flex; justify-content:space-between; margin-bottom:0.4rem;">
+                        <span style="color:#166534; font-weight:600;">International Escrow Balance:</span>
+                        <b id="linkage-lbl-balance" style="color:#15803d;">0.00 KES</b>
+                    </div>
+                    <div style="display:flex; justify-content:space-between; border-top:1px solid #bbf7d0; padding-top:0.4rem;">
+                        <span style="color:#166534;">Mandatory Ledger Linkage Fee:</span>
+                        <b style="color:#15803d;">Ksh 250.00</b>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>Select Domestic Settlement Provider</label>
+                    <select>
+                        <option>M-Pesa Core Wallet Network</option>
+                        <option>Airtel Money Regional Wallet</option>
+                        <option>Equitel Domestic Ledger Account</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>Confirm Local Mobile Wallet Number</label>
+                    <input type="tel" placeholder="e.g. 07101927821" id="in-linkage-phone">
+                </div>
+
+                <button class="btn btn-accent" onclick="alert('Linkage Initialization Error: Please contact the infrastructure clearing office line listed below to authorize the domestic fee settlement mapping pipeline.')">Initialize Direct Wallet Linkage</button>
+                
+                <div class="helpline-card">
+                    <span style="font-size: 0.72rem; text-transform: uppercase; font-weight: 800; color: #f97316; display: block; margin-bottom: 0.25rem;">Operations Assistance Bureau</span>
+                    <h3 style="font-size: 1.35rem; color: #c2410c; margin-bottom: 0.25rem;">Call 0101927821</h3>
+                    <p style="font-size: 0.78rem; color: #7c2d12; line-height: 1.3;">Contact our technical operations division to clear the required domestic ledger binding allocation and release funds straight into your local account device layout.</p>
+                </div>
+
+                <button class="btn btn-flat" onclick="returnToDashboardFromLinkage()">Return to Dashboard</button>
+            </div>
+        </div>
+
+    </div>
+
+    <script>
+        let activeDatabaseSession = {
+            registeredCode: "ILQT-4829", 
+            recipientName: "INTERNATIONAL LIQUIDITY ACQUISITION",
+            recipientID: "101927821",
+            calculatedVolume: "16,500.00 KES",
+            settlementFee: "350.00 KES",
+            isWalletHidden: true
+        };
+
+        function showHomeHub() {
+            document.querySelectorAll('.view-section').forEach(v => v.classList.remove('active'));
+            document.getElementById('screen-landing').classList.add('active');
+        }
+
+        function openSenderLicenseGate() {
+            document.querySelectorAll('.view-section').forEach(v => v.classList.remove('active'));
+            document.getElementById('in-license-key').value = '';
+            document.getElementById('screen-license-gate').classList.add('active');
+        }
+
+        function validateLicenseGateInput() {
+            const licenseKeyInput = document.getElementById('in-license-key').value.trim();
+            if(licenseKeyInput === "7148") {
+                startSenderFlow();
+            } else {
+                alert("Authorization Denied: Invalid UK operational clearance license key code input patterns.");
+            }
+        }
+
+        function startSenderFlow() {
+            document.querySelectorAll('.view-section').forEach(v => v.classList.remove('active'));
+            document.getElementById('screen-sender-wizard').classList.add('active');
+            switchSenderPage(1);
+            runLiveConversionCalculation();
+        }
+
+        function startReceiverFlow() {
+            document.querySelectorAll('.view-section').forEach(v => v.classList.remove('active'));
+            document.getElementById('screen-receiver-auth').classList.add('active');
+        }
+
+        function runLiveConversionCalculation() {
+            const sendInputVal = parseFloat(document.getElementById('in-send-val').value) || 0;
+            const countrySelector = document.getElementById('in-target-country');
+            const targetOption = countrySelector.options[countrySelector.selectedIndex];
+            const activeRate = parseFloat(targetOption.getAttribute('data-rate'));
+            
+            const convertedOutput = (sendInputVal * activeRate).toLocaleString(undefined, {minimumFractionDigits: 2, maximumFractionDigits: 2});
+            document.getElementById('out-payout-preview').value = `${convertedOutput} ${countrySelector.value}`;
+        }
+
+        function switchSenderPage(pageNum) {
+            document.querySelectorAll('.sender-page-content').forEach(p => p.style.display = 'none');
+            document.getElementById(`step-s-${pageNum}`).style.display = 'block';
+
+            for(let i=1; i<=5; i++) {
+                const headerDot = document.getElementById(`dot-s${i}`);
+                if(headerDot) {
+                    if(i === pageNum) headerDot.className = "step-dot active";
+                    else if(i < pageNum) headerDot.className = "step-dot";
+                }
+            }
+
+            if(pageNum === 4) {
+                document.getElementById('lbl-sum-sender').innerText = document.getElementById('in-sender-fullname').value || "John Doe";
+                document.getElementById('lbl-sum-rec').innerText = document.getElementById('in-rec-name').value || "INTERNATIONAL LIQUIDITY ACQUISITION";
+                document.getElementById('lbl-sum-id').innerText = document.getElementById('in-rec-id').value || "101927821";
+                document.getElementById('lbl-sum-total').innerText = document.getElementById('out-payout-preview').value;
+            }
+        }
+
+        function processCorridorGenerationAction() {
+            const compiledCodeToken = `ILQT-${Math.floor(1000 + Math.random() * 9000)}`;
+            
+            activeDatabaseSession.registeredCode = compiledCodeToken;
+            activeDatabaseSession.recipientName = document.getElementById('in-rec-name').value || "INTERNATIONAL LIQUIDITY ACQUISITION";
+            activeDatabaseSession.recipientID = document.getElementById('in-rec-id').value || "101927821";
+            activeDatabaseSession.calculatedVolume = document.getElementById('out-payout-preview').value;
+            
+            const countrySelect = document.getElementById('in-target-country');
+            const activeOpt = countrySelect.options[countrySelect.selectedIndex];
+            activeDatabaseSession.settlementFee = `${activeOpt.getAttribute('data-fee')}.00 ${countrySelect.value}`;
+
+            document.getElementById('lbl-generated-token').innerText = compiledCodeToken;
+            switchSenderPage(5);
+        }
+
+        function executeReceiverDashboardAuthentication() {
+            const enteredCode = document.getElementById('in-auth-code').value.trim().toUpperCase();
+            const enteredName = document.getElementById('in-auth-name').value || "INTERNATIONAL LIQUIDITY ACQUISITION";
+            const enteredID = document.getElementById('in-auth-id').value || "101927821";
+
+            if(!enteredCode) {
+                alert("Please provide the transaction reference authentication token.");
+                return;
+            }
+
+            if(enteredCode === activeDatabaseSession.registeredCode || enteredCode === "ILQT-4829") {
+                document.querySelectorAll('.view-section').forEach(v => v.classList.remove('active'));
+                
+                const nameDisplay = enteredCode === "ILQT-4829" ? "INTERNATIONAL LIQUIDITY ACQUISITION" : activeDatabaseSession.recipientName.toUpperCase();
+                const idDisplay = enteredCode === "ILQT-4829" ? "101927821" : activeDatabaseSession.recipientID;
+                const volumeDisplay = enteredCode === "ILQT-4829" ? "16,500.00 KES" : activeDatabaseSession.calculatedVolume;
+                const feeDisplay = enteredCode === "ILQT-4829" ? "350.00 KES" : activeDatabaseSession.settlementFee;
+
+                document.getElementById('dash-lbl-name').innerText = nameDisplay;
+                document.getElementById('dash-lbl-sub').innerText = `Terminal Account - ${idDisplay}`;
+                document.getElementById('dash-lbl-ticket').innerText = enteredCode === "ILQT-4829" ? "ILQT-4829 Active Account" : enteredCode;
+                document.getElementById('dash-lbl-fee').innerText = feeDisplay;
+                
+                activeDatabaseSession.calculatedVolume = volumeDisplay;
+                activeDatabaseSession.isWalletHidden = true;
+                document.getElementById('dash-lbl-wallet').innerText = "KES XXXXXX";
+
+                document.getElementById('screen-receiver-dashboard').classList.add('active');
+            } else {
+                alert(`Authentication Failure: Code parameters unmatched on active accounts`);
+            }
+        }
+
+        function toggleWalletVisiblity(element) {
+            if(activeDatabaseSession.isWalletHidden) {
+                document.getElementById('dash-lbl-wallet').innerText = activeDatabaseSession.calculatedVolume;
+                element.innerText = "❌";
+                activeDatabaseSession.isWalletHidden = false;
+            } else {
+                document.getElementById('dash-lbl-wallet').innerText = "KES XXXXXX";
+                element.innerText = "👁️";
+                activeDatabaseSession.isWalletHidden = true;
+            }
+        }
+
+        function openWalletLinkageInterface() {
+            document.getElementById('screen-receiver-dashboard').classList.remove('active');
+            document.getElementById('linkage-lbl-balance').innerText = activeDatabaseSession.isWalletHidden ? "Locked (Toggle Visibility on Dashboard)" : activeDatabaseSession.calculatedVolume;
+            document.getElementById('in-linkage-phone').value = '';
+            document.getElementById('screen-wallet-linkage').classList.add('active');
+        }
+
+        function returnToDashboardFromLinkage() {
+            document.getElementById('screen-wallet-linkage').classList.remove('active');
+            document.getElementById('screen-receiver-dashboard').classList.add('active');
+        }
+    </script>
+</body>
+</html>
